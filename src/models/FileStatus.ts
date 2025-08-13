@@ -2,7 +2,7 @@ export interface FileStatus {
   id: string;
   filename: string;
   userinfo: string;
-  filetype: string;
+  type: string;
   fileMetaData: string;
   year: number;
   category: string;

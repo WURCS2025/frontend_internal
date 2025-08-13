@@ -22,7 +22,6 @@ const AdminUploadStatus: React.FC = () => {
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
   const [filters, setFilters] = useState({
     userid: userLogin || "",
-    byuser: "",
     year: "",
     category: "",
     filetype: "",
@@ -32,14 +31,13 @@ const AdminUploadStatus: React.FC = () => {
   const sseMessages = useSseMessages(`${SSE_FILE_URL}`);
 
   useEffect(() => {
-    fetchFiles(filters, sortField, sortOrder);
+    fetchFiles({ userid: 'admin' }, sortField, sortOrder);
   }, []);
 
   useEffect(() => {
-    // if (sseMessages) {
-      console.log("Current filters at fetch:", filters);
-      fetchFiles(filters, sortField, sortOrder); // Refresh list on new SSE messages
-    // }
+    if (sseMessages) {
+      fetchFiles({ ...filters, userid: userLogin }, sortField, sortOrder); // Refresh list on new SSE messages
+    }
   }, [sseMessages, userLogin, filters, sortField, sortOrder]);
 
 
@@ -129,10 +127,10 @@ const handleDelete = async (file: FileStatus) => {
           <label htmlFor="user-select" className="form-label">User:</label>
           <select
             id="user-select"
-            name="byuser"
+            name="userid"
             onChange={handleFilterChange}
             className="form-select"
-            value={filters.byuser}
+            value={filters.userid}
           >
             <option value="">All</option>
             {userList.map((user) => (

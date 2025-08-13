@@ -22,7 +22,6 @@ const AnalystUploadStatus: React.FC = () => {
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
   const [filters, setFilters] = useState({
     userid: userLogin || "",
-    byuser: "",
     year: "",
     category: "",
     filetype: "",
@@ -32,7 +31,7 @@ const AnalystUploadStatus: React.FC = () => {
   const sseMessages = useSseMessages(`${SSE_FILE_URL}`);
 
   useEffect(() => {
-    fetchFiles(filters, sortField, sortOrder);
+    fetchFiles({ userid: 'admin' }, sortField, sortOrder);
   }, []);
 
  
@@ -134,10 +133,10 @@ const handleDelete = async (file: FileStatus) => {
           <label htmlFor="user-select" className="form-label">User:</label>
           <select
             id="user-select"
-            name="byuser"
+            name="userid"
             onChange={handleFilterChange}
             className="form-select"
-            value={filters.byuser}
+            value={filters.userid}
           >
             <option value="">All</option>
             {userList.map((user) => (
@@ -196,7 +195,6 @@ const handleDelete = async (file: FileStatus) => {
             <th>Year</th>
             <th>Category</th>
             <th>Status</th>
-            <th>File Type</th>
             <th>User Info</th>
             <th>Upload Date</th>  
             <th>Actions</th>                      
@@ -211,7 +209,6 @@ const handleDelete = async (file: FileStatus) => {
               <td>{file.year}</td>
               <td>{file.category}</td>
               <td>{file.status}</td>
-              <td>{file.filetype}</td>
               <td>{file.userinfo}</td>
               <td>{convertTimeFormat(file.uploaddate)}  (LT)</td>
               

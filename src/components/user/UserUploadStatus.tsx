@@ -19,7 +19,6 @@ const UserUploadStatus: React.FC = () => {
   const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
   const [filters, setFilters] = useState({
     userid: userLogin || "",
-    byuser: userLogin || "",
     year: "",
     category: "",
     filetype: "",
@@ -151,8 +150,7 @@ const UserUploadStatus: React.FC = () => {
             <th>Year</th>
             <th>Category</th>
             <th>Status</th>
-            <th>File Type</th>
-            <th>User</th>
+            <th>User Info</th>
             <th>Upload Date</th>
             <th>Actions</th>
             <th>Live Message</th>
@@ -166,7 +164,6 @@ const UserUploadStatus: React.FC = () => {
               <td>{file.year}</td>
               <td>{file.category}</td>
               <td>{file.status}</td>
-              <td>{file.filetype}</td>
               <td>{file.userinfo}</td>
               <td>{convertTimeFormat(file.uploaddate)} (LT)</td>
               <td className="action-icon-group usa-prose">
@@ -177,7 +174,7 @@ const UserUploadStatus: React.FC = () => {
                 disabled={file.status !== STATUS_OPTIONS_LIST[1]}>
                   <FontAwesomeIcon icon={faTrash} />
                 </button>
-                <button className="usa-button usa-button--unstyled invisible-button" onClick={() => handleComment(file.id)} title="Add Comment" >
+                <button className="usa-button usa-button--unstyled" onClick={() => handleComment(file.id)} title="Add Comment">
                   <FontAwesomeIcon icon={faCommentDots} />
                 </button>
               </td>
