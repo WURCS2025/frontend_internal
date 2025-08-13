@@ -11,6 +11,9 @@ export default defineConfig({
     exclude: [...configDefaults.exclude, "node_modules/**"],
     include: ['**/*.test.tsx']  // basic default,
   },
+  build: {
+    outDir: 'dist' // Should be relative to project root, NOT inside src/
+  }
 });
 
 
